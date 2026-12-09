@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Jael ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#000;overflow:hidden;font-family:'Quicksand',sans-serif;height:100vh;color:#fff}
+  #titulo{position:fixed;top:12px;left:0;width:100%;text-align:center;font-size:38px;z-index:10;font-family:'Caveat',cursive;font-weight:700;text-shadow:0 0 18px #ff2d78, 0 0 30px #ff2d78}
+  #titulo span{color:#ff2d78}
+  #escena{position:fixed;inset:0;perspective:1000px;overflow:hidden}
+  canvas{position:absolute;inset:0;width:100%;height:100%;transform:rotateX(14deg) rotateY(-6deg) scale(1.08)}
+  #nombre-jael{position:fixed;left:50%;top:50%;transform:translate(-50%,-52%);z-index:8;pointer-events:none;text-align:center;font-family:'Great Vibes',cursive;font-size:62px;line-height:1;color:#fff;text-shadow:0 0 12px #ff2d78,0 0 25px #ff2d78,0 0 40px #ff2d78;animation:latidoNombre 1s infinite;display:none}
+  #nombre-jael small{display:block;font-family:'Caveat',cursive;font-size:22px;color:#ffd1e3;text-shadow:0 0 10px #ff2d78}
+  @keyframes latidoNombre{0%,100%{transform:translate(-50%,-52%) scale(1)}50%{transform:translate(-50%,-52%) scale(1.07)}}
+  #vineta{position:fixed;inset:0;pointer-events:none;z-index:4;box-shadow:inset 0 0 120px rgba(255,45,120,.35);border-radius:28px;border:1px solid rgba(255,45,120,.35)}
+  #inicio{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:20;background:radial-gradient(circle at 50% 40%, #3a001f 0%, #000 70%);cursor:pointer;text-align:center}
+  #corazon-inicio{font-size:95px;animation:latido 1s infinite;filter:drop-shadow(0 0 25px #ff2d78)}
+  @keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.28)}}
+  #inicio h2{font-family:'Caveat',cursive;font-size:38px;margin-top:6px}
+  #inicio p{opacity:.65;font-size:14px}
+  #inicio small{margin-top:14px;opacity:.4;font-size:12px}
+  .frase{position:fixed;white-space:nowrap;font-weight:600;color:#ffe1ee;text-shadow:0 0 8px #ff2d78, 0 0 12px #ff2d78;pointer-events:none;z-index:5}
+  #modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:30;background:rgba(0,0,0,.6);padding:20px}
+  #caja{background:#1a0512;border:1px solid rgba(255,45,120,.6);border-radius:22px;padding:26px;max-width:430px;width:100%;text-align:center;box-shadow:0 0 50px #ff2d78}
+  #caja h2{font-family:'Caveat',cursive;font-size:32px;color:#ffb3cd}
+  #caja p{line-height:1.65;font-size:15.5px;margin-top:8px;color:#ffe8f1}
+  #caja button{margin-top:18px;background:linear-gradient(90deg,#ff2d78,#ff5a9e);border:none;color:white;padding:13px;border-radius:999px;font-size:15px;cursor:pointer;width:100%;font-weight:700}
+  #btn-musica{position:fixed;right:16px;bottom:16px;z-index:40;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:18px}
+</style>
+</head>
+<body>
+<div id="titulo">Para ti <span>❤️</span></div>
+<div id="escena"><canvas id="lienzo"></canvas></div>
+<div id="nombre-jael">Jael<small>❤️ te amo ❤️</small></div>
+<div id="vineta"></div>
+<div id="inicio" onclick="empezar()">
+  <div id="corazon-inicio">❤️</div>
+  <h2>Para Jael</h2>
+  <p>Toca el corazón</p>
+  <small>✨ Hay algo para ti ✨</small>
+</div>
+<div id="modal">
+  <div id="caja">
+    <h2>✨ Mi mensaje para ti, Jael ✨</h2>
+    <p>Desde que llegaste a mi vida todo cambió. Cada latido de mi corazón te pertenece. Eres mi universo entero, mi razón de ser, mi paz y mi locura. No existe nadie que brille tanto como tú. Te amo más allá del infinito.</p>
+    <button onclick="cerrarModal()">Cerrar y volver ❤️</button>
+  </div>
+</div>
+<button id="btn-musica" onclick="toggleMusica()">⏸️</button>
+
+<!-- AQUÍ ESTÁ EL ARREGLO: ahora usa tu musica.mp3 local -->
+<audio id="musica" loop preload="auto" src="musica.mp3"></audio>
+
+<script>
+const canvas=document.getElementById('lienzo');
+const ctx=canvas.getContext('2d');
+let W,H,particulas=[],activo=false,mouse={x:-999,y:-999},t=0;
+function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight}
+resize();addEventListener('resize',resize);
+const frases=["Eres mi razón de ser","Te pienso a cada momento","Cada día te quiero más","Eres mi persona favorita","Juntos por la eternidad","Mi corazón es tuyo","Gracias por existir mi amor","Te elijo hoy y siempre","Eres mi lugar seguro","Nunca te vayas de mi vida","Bésame como la primera vez","Eres lo mejor que me pasó","Mi corazón es tuyo","Te amo más allá del infinito","Eres mi sueño hecho realidad","Contigo hasta el final","Mi paz y mi locura","Juntos por siempre tú y yo"];
+function crearCorazon(){
+  particulas=[];
+  for(let i=0;i<3000;i++){
+    let ang=Math.random()*Math.PI*2, r=Math.sqrt(Math.random());
+    let x=16*Math.pow(Math.sin(ang),3)*r;
+    let y=(13*Math.cos(ang)-5*Math.cos(2*ang)-2*Math.cos(3*ang)-Math.cos(4*ang))*r;
+    let escala=Math.min(W,H)/38;
+    let ox=W/2+x*escala, oy=H/2 - y*escala;
+    particulas.push({x:ox,y:oy,ox,oy,size:Math.random()*2+0.7,color:Math.random()>.45?'#ff2d78':(Math.random()>.5?'#ff8ab0':'#ffffff'),fase:Math.random()*Math.PI*2});
+  }
+}
+function animar(){
+  requestAnimationFrame(animar); t+=0.02;
+  ctx.fillStyle='rgba(0,0,0,0.35)'; ctx.fillRect(0,0,W,H);
+  if(!activo) return;
+  for(let i=0;i<3;i++){ctx.fillStyle='rgba(255,255,255,.9)';ctx.fillRect(Math.random()*W,Math.random()*H,1.2,1.2)}
+  particulas.forEach(p=>{
+    let lat=1+Math.sin(t*2+p.fase)*0.035;
+    let tx=W/2+(p.ox-W/2)*lat, ty=H/2+(p.oy-H/2)*lat;
+    p.x+=(tx-p.x)*0.09; p.y+=(ty-p.y)*0.09;
+    let dx=p.x-mouse.x, dy=p.y-mouse.y, d=Math.sqrt(dx*dx+dy*dy);
+    if(d<100 && d>0){p.x+=dx/d*5;p.y+=dy/d*5}
+    ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    ctx.fillStyle=p.color;ctx.shadowBlur=10;ctx.shadowColor='#ff2d78';ctx.fill();ctx.shadowBlur=0;
+  });
+}
+animar();
+function lanzarFrases(){
+  setInterval(()=>{
+    if(!activo) return;
+    let el=document.createElement('div'); el.className='frase';
+    el.textContent=frases[Math.floor(Math.random()*frases.length)];
+    el.style.fontSize=(11+Math.random()*7)+'px';
+    let cx=W/2, cy=H/2, ang=Math.random()*Math.PI*2, dist=180+Math.random()*Math.max(W,H)*0.45;
+    let ex=cx+Math.cos(ang)*dist, ey=cy+Math.sin(ang)*dist*0.6;
+    el.style.left=cx+'px'; el.style.top=cy+'px';
+    document.body.appendChild(el);
+    el.animate([{transform:'translate(-50%,-50%) scale(0.6)',opacity:0},{transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:0.15},{transform:`translate(${ex-cx}px, ${ey-cy}px) scale(1.15)`,opacity:0}],{duration:9000+Math.random()*2000,easing:'ease-out'}).onfinish=()=>el.remove();
+  },900);
+}
+function empezar(){
+  document.getElementById('inicio').style.display='none';
+  document.getElementById('nombre-jael').style.display='block';
+  activo=true; crearCorazon(); lanzarFrases();
+  let audio=document.getElementById('musica');
+  audio.volume=0.8;
+  audio.play().then(()=>{console.log('sonando')}).catch(e=>{alert('Toca el botón de pausa abajo para activar la música')});
+}
+canvas.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+canvas.addEventListener('touchmove',e=>{mouse.x=e.touches[0].clientX;mouse.y=e.touches[0].clientY});
+canvas.addEventListener('click',()=>{
+  if(!activo) return;
+  particulas.forEach(p=>{p.x+=(Math.random()-.5)*40;p.y+=(Math.random()-.5)*40});
+  document.getElementById('modal').style.display='flex';
+});
+function cerrarModal(){document.getElementById('modal').style.display='none'}
+let sonando=true;
+function toggleMusica(){
+  let a=document.getElementById('musica');
+  if(sonando){a.pause();document.getElementById('btn-musica').textContent='▶️'}else{a.play();document.getElementById('btn-musica').textContent='⏸️'}
+  sonando=!sonando;
+}
+</script>
+</body>
+</html>
