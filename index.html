@@ -4,39 +4,64 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Para Jael ❤️</title>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@500;600;700&family=Great+Vibes&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{background:#000;overflow:hidden;font-family:'Quicksand',sans-serif;height:100vh;color:#fff}
-  #titulo{position:fixed;top:12px;left:0;width:100%;text-align:center;font-size:38px;z-index:10;font-family:'Caveat',cursive;font-weight:700;text-shadow:0 0 18px #ff2d78, 0 0 30px #ff2d78}
-  #titulo span{color:#ff2d78}
+  body{background:radial-gradient(ellipse at 50% 30%, #2b0018 0%, #000 60%, #000 100%);overflow:hidden;font-family:'Quicksand',sans-serif;height:100vh;color:#fff}
+
+  /* TÍTULO MÁS PRECIOSO - degradado rosado a dorado */
+  #titulo{position:fixed;top:14px;left:0;width:100%;text-align:center;font-size:42px;z-index:10;font-family:'Dancing Script',cursive;font-weight:700;background:linear-gradient(90deg,#ff8ab0,#ff2d78,#ffb86b,#ff2d78,#ff8ab0);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:brilloTitulo 3s linear infinite;filter:drop-shadow(0 0 12px rgba(255,45,120,.6))}
+  @keyframes brilloTitulo{to{background-position:200% center}}
+  #titulo span{-webkit-text-fill-color:#ff2d78;filter:drop-shadow(0 0 10px #ff2d78)}
+
   #escena{position:fixed;inset:0;perspective:1000px;overflow:hidden}
   canvas{position:absolute;inset:0;width:100%;height:100%;transform:rotateX(14deg) rotateY(-6deg) scale(1.08)}
-  #nombre-jael{position:fixed;left:50%;top:50%;transform:translate(-50%,-52%);z-index:8;pointer-events:none;text-align:center;font-family:'Great Vibes',cursive;font-size:62px;line-height:1;color:#fff;text-shadow:0 0 12px #ff2d78,0 0 25px #ff2d78,0 0 40px #ff2d78;animation:latidoNombre 1s infinite;display:none}
-  #nombre-jael small{display:block;font-family:'Caveat',cursive;font-size:22px;color:#ffd1e3;text-shadow:0 0 10px #ff2d78}
-  @keyframes latidoNombre{0%,100%{transform:translate(-50%,-52%) scale(1)}50%{transform:translate(-50%,-52%) scale(1.07)}}
-  #vineta{position:fixed;inset:0;pointer-events:none;z-index:4;box-shadow:inset 0 0 120px rgba(255,45,120,.35);border-radius:28px;border:1px solid rgba(255,45,120,.35)}
-  #inicio{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:20;background:radial-gradient(circle at 50% 40%, #3a001f 0%, #000 70%);cursor:pointer;text-align:center}
-  #corazon-inicio{font-size:95px;animation:latido 1s infinite;filter:drop-shadow(0 0 25px #ff2d78)}
-  @keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.28)}}
-  #inicio h2{font-family:'Caveat',cursive;font-size:38px;margin-top:6px}
-  #inicio p{opacity:.65;font-size:14px}
-  #inicio small{margin-top:14px;opacity:.4;font-size:12px}
-  .frase{position:fixed;white-space:nowrap;font-weight:600;color:#ffe1ee;text-shadow:0 0 8px #ff2d78, 0 0 12px #ff2d78;pointer-events:none;z-index:5}
-  #modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:30;background:rgba(0,0,0,.6);padding:20px}
-  #caja{background:#1a0512;border:1px solid rgba(255,45,120,.6);border-radius:22px;padding:26px;max-width:430px;width:100%;text-align:center;box-shadow:0 0 50px #ff2d78}
-  #caja h2{font-family:'Caveat',cursive;font-size:32px;color:#ffb3cd}
-  #caja p{line-height:1.65;font-size:15.5px;margin-top:8px;color:#ffe8f1}
-  #caja button{margin-top:18px;background:linear-gradient(90deg,#ff2d78,#ff5a9e);border:none;color:white;padding:13px;border-radius:999px;font-size:15px;cursor:pointer;width:100%;font-weight:700}
-  #btn-musica{position:fixed;right:16px;bottom:16px;z-index:40;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:18px}
+
+  /* JAEL MÁS PRECIOSO - con brillo que se mueve */
+  #nombre-jael{position:fixed;left:50%;top:50%;transform:translate(-50%,-52%);z-index:8;pointer-events:none;text-align:center;font-family:'Great Vibes',cursive;font-size:72px;line-height:1;background:linear-gradient(90deg,#fff,#ffd1e3,#ffb86b,#fff,#ffd1e3);background-size:250% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:brilloTitulo 2.5s linear infinite, latidoNombre 1s infinite;filter:drop-shadow(0 0 18px #ff2d78);display:none}
+  #nombre-jael small{display:block;font-family:'Caveat',cursive;font-size:24px;color:#ffd1e3;-webkit-text-fill-color:#ffd1e3;text-shadow:0 0 12px #ff2d78;margin-top:2px;letter-spacing:1px}
+  @keyframes latidoNombre{0%,100%{transform:translate(-50%,-52%) scale(1)}50%{transform:translate(-50%,-52%) scale(1.08)}}
+
+  /* Corazoncitos flotando por toda la pantalla */
+  .corazon-flotante{position:fixed;bottom:-30px;z-index:3;pointer-events:none;opacity:.7;animation:subir linear forwards}
+  @keyframes subir{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+
+  #vineta{position:fixed;inset:0;pointer-events:none;z-index:4;box-shadow:inset 0 0 140px rgba(255,45,120,.45), inset 0 0 60px rgba(255,184,107,.15);border-radius:30px;border:1px solid rgba(255,45,120,.4)}
+
+  /* PANTALLA INICIO MÁS LINDA */
+  #inicio{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:20;background:radial-gradient(circle at 50% 40%, #4a0026 0%, #1a000e 45%, #000 100%);cursor:pointer;text-align:center}
+  #corazon-inicio{font-size:105px;animation:latido 1s infinite;filter:drop-shadow(0 0 30px #ff2d78) drop-shadow(0 0 50px #ff8ab0)}
+  @keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.30)}}
+  #inicio h2{font-family:'Dancing Script',cursive;font-size:48px;margin-top:6px;background:linear-gradient(90deg,#ffb3cd,#fff,#ffb86b);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  #inicio p{opacity:.85;font-size:15px;color:#ffd1e3;letter-spacing:1px}
+  #inicio small{margin-top:16px;opacity:.6;font-size:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);padding:8px 16px;border-radius:999px;backdrop-filter:blur(6px)}
+  #inicio .anillo{position:absolute;width:220px;height:220px;border:1px solid rgba(255,45,120,.4);border-radius:50%;animation:onda 2s infinite}
+  @keyframes onda{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.4);opacity:0}}
+
+  /* FRASES MÁS LINDAS */
+  .frase{position:fixed;white-space:nowrap;font-weight:600;color:#ffe1ee;text-shadow:0 0 8px #ff2d78, 0 0 14px #ff2d78;pointer-events:none;z-index:5;font-family:'Caveat',cursive;font-size:20px !important;letter-spacing:.5px}
+
+  /* MODAL TIPO VIDRIO PRECIOSO */
+  #modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:30;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);padding:20px}
+  #caja{background:linear-gradient(180deg, rgba(255,45,120,.25), rgba(26,5,18,.95));border:1px solid rgba(255,255,255,.25);border-radius:28px;padding:30px 26px;max-width:430px;width:100%;text-align:center;box-shadow:0 0 60px #ff2d78, inset 0 1px 0 rgba(255,255,255,.3);position:relative;overflow:hidden}
+  #caja::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);animation:brilloCaja 2.5s infinite}
+  @keyframes brilloCaja{to{left:100%}}
+  #caja h2{font-family:'Dancing Script',cursive;font-size:36px;color:#fff;text-shadow:0 0 15px #ff2d78}
+  #caja p{line-height:1.7;font-size:15.5px;margin-top:10px;color:#ffe8f1;font-family:'Playfair Display',serif;font-style:italic}
+  #caja button{margin-top:20px;background:linear-gradient(90deg,#ff2d78,#ff8ab0,#ffb86b);background-size:200% auto;border:none;color:white;padding:14px;border-radius:999px;font-size:15px;cursor:pointer;width:100%;font-weight:700;box-shadow:0 0 25px #ff2d78;transition:.3s}
+  #caja button:hover{transform:scale(1.03);background-position:right center}
+
+  /* BOTÓN MÚSICA MÁS LINDO */
+  #btn-musica{position:fixed;right:16px;bottom:16px;z-index:40;background:linear-gradient(135deg,#ff2d78,#ff8ab0);border:1px solid rgba(255,255,255,.4);color:#fff;width:50px;height:50px;border-radius:50%;cursor:pointer;font-size:20px;box-shadow:0 0 20px #ff2d78;animation:latido 1.5s infinite}
 </style>
 </head>
 <body>
-<div id="titulo">Para ti <span>❤️</span></div>
+<div id="titulo">Para ti ❤️</div>
 <div id="escena"><canvas id="lienzo"></canvas></div>
-<div id="nombre-jael">Jael<small>❤️ te amo ❤️</small></div>
+<div id="nombre-jael">Jael<small>✨ ❤️ te amo ❤️ ✨</small></div>
 <div id="vineta"></div>
 <div id="inicio" onclick="empezar()">
+  <div class="anillo"></div>
   <div id="corazon-inicio">❤️</div>
   <h2>Para Jael</h2>
   <p>Toca el corazón</p>
@@ -49,9 +74,9 @@
     <button onclick="cerrarModal()">Cerrar y volver ❤️</button>
   </div>
 </div>
-<button id="btn-musica" onclick="toggleMusica()">⏸️</button>
+<button id="btn-musica" onclick="toggleMusica()">🎵</button>
 
-<!-- AQUÍ ESTÁ EL ARREGLO: ahora usa tu musica.mp3 local -->
+<!-- MÚSICA LOCAL - si la mandas por WhatsApp, usa la versión de internet que te di antes -->
 <audio id="musica" loop preload="auto" src="musica.mp3"></audio>
 
 <script>
@@ -88,12 +113,25 @@ function animar(){
   });
 }
 animar();
+
+// CORAZONCITOS FLOTANDO - nuevo toque precioso
+function lanzarCorazoncitos(){
+  setInterval(()=>{
+    if(!activo) return;
+    let el=document.createElement('div'); el.className='corazon-flotante';
+    el.textContent=['💖','💗','💓','❤️','✨'][Math.floor(Math.random()*5)];
+    el.style.left=(Math.random()*95)+'vw';
+    el.style.fontSize=(12+Math.random()*18)+'px';
+    el.style.animationDuration=(6+Math.random()*5)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),11000);
+  },800);
+}
 function lanzarFrases(){
   setInterval(()=>{
     if(!activo) return;
     let el=document.createElement('div'); el.className='frase';
     el.textContent=frases[Math.floor(Math.random()*frases.length)];
-    el.style.fontSize=(11+Math.random()*7)+'px';
     let cx=W/2, cy=H/2, ang=Math.random()*Math.PI*2, dist=180+Math.random()*Math.max(W,H)*0.45;
     let ex=cx+Math.cos(ang)*dist, ey=cy+Math.sin(ang)*dist*0.6;
     el.style.left=cx+'px'; el.style.top=cy+'px';
@@ -104,10 +142,10 @@ function lanzarFrases(){
 function empezar(){
   document.getElementById('inicio').style.display='none';
   document.getElementById('nombre-jael').style.display='block';
-  activo=true; crearCorazon(); lanzarFrases();
+  activo=true; crearCorazon(); lanzarFrases(); lanzarCorazoncitos();
   let audio=document.getElementById('musica');
   audio.volume=0.8;
-  audio.play().then(()=>{console.log('sonando')}).catch(e=>{alert('Toca el botón de pausa abajo para activar la música')});
+  audio.play().catch(()=>{});
 }
 canvas.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
 canvas.addEventListener('touchmove',e=>{mouse.x=e.touches[0].clientX;mouse.y=e.touches[0].clientY});
@@ -120,7 +158,7 @@ function cerrarModal(){document.getElementById('modal').style.display='none'}
 let sonando=true;
 function toggleMusica(){
   let a=document.getElementById('musica');
-  if(sonando){a.pause();document.getElementById('btn-musica').textContent='▶️'}else{a.play();document.getElementById('btn-musica').textContent='⏸️'}
+  if(sonando){a.pause();document.getElementById('btn-musica').textContent='▶️'}else{a.play();document.getElementById('btn-musica').textContent='🎵'}
   sonando=!sonando;
 }
 </script>
